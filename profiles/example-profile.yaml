@@ -1,0 +1,75 @@
+# 四轨命理框架 · 合成示例 profile（example-profile）
+# 说明：这里是虚构的示例数据（1990-01-01 12:00 CST，北京），仅用于演示与自测。
+# 请复制本文件为 profiles/my-profile.yaml 后再填写自己的资料，勿直接修改示例文件。
+# 纪律：locks 一旦锁定即视为「锁参真源」；改动任一字段应在自己的档案里标版本并记录原因。
+
+profile:
+  id: example-profile
+  version: 1.0.0
+  created: 2026-01-01
+  label: 合成示例（1990-01-01 12:00 CST 北京）
+
+  birth:
+    local: "1990-01-01T12:00:00"      # 墙上时钟
+    tz: Asia/Shanghai                  # UTC+8
+    tz_offset_hours: 8.0
+    lon_east: 116.40                   # 北京（示例）
+    lat_north: 39.90
+    altitude_m: 0
+    clock_uncertainty_min: 0
+    true_solar_time: true              # 经度 + 均时差修正
+
+  locks:
+    engine_version: "2.2.0"
+    ephemeris_backend: auto             # auto 优先 taibu(Node)，失败回退纯 Python meeus_high/standish
+    standish_valid_year: [1800, 2050]
+    time_scale: TT
+    delta_t_model: "standish_approx"
+
+    bazi:
+      solar_term_def: "apparent_sun_lon_15k"
+      solar_term_calendar: "dingqi"
+      true_solar_time: true
+      day_boundary: zi_initial
+      year_boundary: lichun
+      dayun_method: "3d=1y"
+      dayun_year_length: 365.2425
+      dayun_direction: "auto(yinyang+sex)"
+      yongshen_school: "parallel"
+
+    jyotish:
+      zodiac: sidereal
+      ayanamsa_mode: LAHIRI
+      ayanamsa_t0_jd: 2451545.0
+      ayanamsa_t0_deg: 23.85320
+      house_system: whole_sign
+      vimshottari_year_length: 365.25
+      vimshottari_depth: 3
+      karaka_scheme: 7
+      mars_drishti: "4/7/8"
+
+    japanese:
+      kyusei_boundary: lichun
+      kyusei_base_year: 2026
+      kyusei_base_num: 2
+      sukuyo_table: modern_27
+      rokuyo_formula: "(lunar_month + lunar_day) mod 6"
+      liuxing_zhanshu: off
+
+    western:
+      zodiac: tropical
+      house_system: whole_sign
+      bodies: "seven_classical"
+      sect_rule: "sun_altitude"
+      pars_fortuna_formula: task_given
+      firdaria_subperiod: equal7
+      firdaria_node_position: A
+      quincunx_enabled: false
+      aspect_mode: sign_based
+
+    synthesis:
+      protocol: "Step0-7 (references/core/05-合参协议.md)"
+      convergence_min_overlap_months: 1
+      allow_weight_by_intuition: false
+      allow_cross_track_translation: false
+      clock_uncertainty_downgrade_threshold_min: 60

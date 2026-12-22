@@ -1,0 +1,3 @@
+# 四轨命理运算引擎的 Python 部分只使用标准库，无需 pip install。
+# 可选：如本机可编译 C 扩展，可安装 pyswisseph 并在 --backend 选择 swisseph。
+# pyswisseph>=2.10.3

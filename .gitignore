@@ -1,0 +1,32 @@
+# 依赖与缓存
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# 本地私密资料（公开仓库只保留 example-profile.yaml）
+profiles/*.local.yaml
+profiles/*.local.yml
+profiles/private/
+.env
+.env.*
+*.pem
+*.key
+
+# 生成结果与临时文件
+out/
+output/
+*.log
+*.tmp
+*.bak
+*.bak-*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
